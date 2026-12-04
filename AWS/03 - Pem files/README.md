@@ -1,6 +1,6 @@
-# 🔐 SSH — Understanding PEM File Paths
+# SSH — Understanding PEM File Paths
 
-## 🎯 What I Learned
+##  What I Learned
 
 While connecting to an AWS EC2 instance using SSH, I learned that the difference between:
 
