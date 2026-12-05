@@ -1,4 +1,4 @@
-# 🚀 GitHub Actions Practicals 5–8
+# GitHub Actions Practicals 5–8
 
 > Hands-on GitHub Actions CI journey — Practicals 5 to 8  
 > Repository: `Yuvii2102/github-actions-practice`
