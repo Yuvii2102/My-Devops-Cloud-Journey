@@ -1,4 +1,4 @@
-# 🐍 Python Virtual Environment + Pytest — Complete Command Sheet
+# Python Virtual Environment + Pytest — Complete Command Sheet
 
 This guide explains how to fix the `externally-managed-environment` / PEP 668 error on Ubuntu by creating a Python virtual environment and installing `pytest` safely inside it.
 
