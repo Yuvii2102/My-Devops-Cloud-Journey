@@ -1,566 +1,415 @@
-<div align="center">
+# AWS Zero to Hero – Day 3
+## Amazon EC2 (Elastic Compute Cloud)
 
-# AWS ZERO TO HERO — DAY 3
+## 1. What I Learned
 
-## 🖥️ EC2 — ELASTIC COMPUTE CLOUD
+Today, I learned about Amazon EC2 (Elastic Compute Cloud).
 
-</div>
+In the previous days, I understood what cloud computing is and how IAM helps manage access to AWS resources.
 
-> **My goal for Day 3:** I want to understand what EC2 is, why we use it, the different instance types, Regions and Availability Zones, how to launch an EC2 instance, connect to it using SSH, and deploy Jenkins on it.
+Now I want to understand how to create and use a virtual server in AWS.
+
+The topics I covered today are:
+
+1. What is EC2?
+2. Why do we need EC2?
+3. EC2 Instance Types
+4. AWS Regions
+5. Availability Zones
+6. Region vs Availability Zone
+7. Creating an EC2 Instance
+8. Key Pairs
+9. Public IP vs Private IP
+10. Connecting to EC2 using SSH
+11. Basic Linux Commands
+12. Installing Java
+13. Installing Jenkins on EC2
 
 ---
 
-# 1. 🖥️ What is EC2?
+## 2. What is EC2?
 
-EC2 stands for:
-
-> **Elastic Compute Cloud**
+EC2 stands for **Elastic Compute Cloud**.
 
 The simplest way I understand EC2 is:
 
-> **EC2 allows me to create and use virtual servers in the AWS Cloud.**
+**EC2 is an AWS service that allows me to create and use virtual servers in the cloud.**
 
-Instead of buying a physical server myself:
+For example, suppose I want a server to deploy my application.
 
-```text
-Physical Server
-      ↓
-    Buy
-      ↓
-  Install OS
-      ↓
-  Configure
-      ↓
-   Maintain
-```
+Traditionally, I would need to purchase a physical server, install an operating system, configure it, and maintain it.
 
-I can use AWS:
+But using AWS EC2, I can simply launch a virtual server.
 
 ```text
-You
- ↓
-AWS EC2
- ↓
-Virtual Server
- ↓
-Your Application
+          Me
+           |
+           v
+          AWS
+           |
+           v
+          EC2
+           |
+           v
+     Virtual Server
+           |
+           v
+     My Application
 ```
 
-So basically:
-
-> **EC2 gives me a virtual server in AWS that I can use to run my applications.**
+So, instead of purchasing physical hardware, I can use virtual servers provided by AWS.
 
 ---
 
-# 2. 🧩 EC2 = Elastic + Cloud + Compute
+## 3. Understanding EC2 – Elastic, Cloud and Compute
 
-My teacher broke the name into three words:
+My teacher divided EC2 into three words.
 
 ```text
               EC2
-               ↓
-      ┌────────┼────────┐
-      ↓        ↓        ↓
-   Elastic   Cloud    Compute
+               |
+       -----------------
+       |       |       |
+       v       v       v
+    Elastic  Cloud  Compute
 ```
 
-I need to understand what each word means.
+Let's understand each one.
 
----
+### Compute
 
-# 3. 💻 Compute
-
-**Compute** means computing resources.
+Compute means computing resources.
 
 An EC2 instance provides resources such as:
 
 ```text
 EC2 Instance
-├── CPU
-├── RAM
-├── Storage
-├── Operating System
-└── Networking
+    |
+    +---- CPU
+    |
+    +---- RAM
+    |
+    +---- Storage
+    |
+    +---- Operating System
+    |
+    +---- Networking
 ```
 
-So when I create an EC2 instance, I can think:
+So, when I create an EC2 instance, I am requesting computing resources from AWS.
 
-> **"AWS, give me a virtual server with the computing resources I need."**
+### Cloud
 
-Therefore:
+The virtual servers run on AWS's cloud infrastructure.
 
-> **Compute = Virtual server / computing resources.**
+AWS has physical infrastructure in different geographical locations around the world.
+
+I don't need to purchase or physically maintain those servers.
+
+### Elastic
+
+Elastic means the ability to adjust resources according to requirements.
+
+For example:
+
+```text
+Small Workload
+      |
+      v
+Small Instance
+      |
+      v
+Workload Increases
+      |
+      v
+Larger Instance
+```
+
+I can choose a different instance size when my application requires more resources.
+
+**My Understanding: EC2 provides configurable virtual computing resources through AWS.**
 
 ---
 
-# 4. ☁️ Cloud
+## 4. Why Do We Need EC2?
 
-Why is it called **Cloud**?
+Now I understood why EC2 is useful.
 
-Because the virtual servers are running on AWS's cloud infrastructure.
+Imagine I am a DevOps Engineer and my company needs 1,000 virtual servers.
 
-AWS has physical infrastructure in different parts of the world.
-
-I don't need to buy the physical server myself.
-
-The basic idea is:
-
-```text
-AWS Data Center
-      ↓
-Physical Servers
-      ↓
-Virtualization
-      ↓
-EC2 Instance
-      ↓
-I use it
-```
-
-So:
-
-> **Cloud = AWS provides the computing infrastructure through its cloud platform.**
-
----
-
-# 5. 🪢 Elastic
-
-This is another important word.
-
-AWS uses the word **Elastic** for services/resources that can be scaled or adjusted.
-
-For example, I can change the resources of an EC2 instance according to my requirement.
-
-I might start with:
-
-```text
-Small workload
-      ↓
-Small instance
-```
-
-Later:
-
-```text
-Large workload
-      ↓
-Larger instance
-```
-
-So I remember:
-
-> **Elastic = ability to adjust/scale resources according to requirement.**
-
-AWS has several services with "Elastic" in their names, such as:
-
-* EC2 — Elastic Compute Cloud
-* EKS — Elastic Kubernetes Service
-* Elastic Beanstalk
-* Elastic Load Balancing
-
----
-
-# 6. 🎯 EC2 in One Sentence
-
-The complete meaning I need to remember is:
-
-> **EC2 (Elastic Compute Cloud) is an AWS service that provides virtual servers in the cloud, with configurable computing resources that can be adjusted according to requirements.**
-
----
-
-# 7. 🤔 Why Do We Need EC2?
-
-Now comes the **WHY**.
-
-Imagine I am a DevOps engineer and I need:
-
-```text
-1000 virtual machines
-```
-
-I could build my own infrastructure.
-
-I would need:
+If I build everything myself, I need:
 
 ```text
 Physical Servers
-       ↓
-    Hypervisor
-       ↓
+       |
+       v
+   Hypervisor
+       |
+       v
  Virtual Machines
-       ↓
+       |
+       v
    Networking
-       ↓
+       |
+       v
     Security
-       ↓
+       |
+       v
     Updates
-       ↓
+       |
+       v
   Maintenance
 ```
 
-But creating the servers is not the end.
+Creating servers is not the only responsibility.
 
-I would also need to maintain them.
+I also need to maintain them continuously.
 
----
+### The Maintenance Problem
 
-# 8. 🛠️ The Maintenance Problem
+Suppose I have 1,000 servers.
 
-Suppose I have:
+I need to regularly check:
 
-```text
-1000 servers
-```
+- Are the servers running?
+- Are the operating systems updated?
+- Are there any security issues?
+- Are the packages outdated?
+- Has any server failed?
+- Are there any vulnerabilities?
 
-I would continuously need to check:
+Managing all this infrastructure requires a lot of time and effort.
 
-```text
-Are servers running?
-Are they updated?
-Are there security issues?
-Are packages outdated?
-Did a server go down?
-Are there vulnerabilities?
-```
-
-I could spend a huge amount of time maintaining the infrastructure.
-
-That becomes a major operational burden.
+With EC2, AWS manages the underlying physical infrastructure, and I can focus on managing my virtual servers and applications.
 
 ---
 
-# 9. ☁️ EC2 Reduces Infrastructure Management
+## 5. What Does AWS Manage and What Do I Manage?
 
-Instead of buying and maintaining all the underlying physical infrastructure myself:
+This is an important concept.
 
-```text
-You
- ↓
-AWS
- ↓
-EC2
-```
+When I use EC2, AWS manages the underlying physical infrastructure.
 
-AWS manages the **underlying cloud infrastructure**.
-
-This reduces the infrastructure management effort for me.
-
-### But important:
-
-EC2 does **not** mean AWS manages everything for me.
-
-For an EC2 instance, I still generally manage:
-
-* Operating system
-* OS updates
-* Packages
-* Applications
-* Application configuration
-* My workloads
-
-So the important distinction is:
+For example:
 
 ```text
 AWS
- ↓
-Underlying physical infrastructure
+ |
+ v
+Physical Servers
+ |
+ v
+Networking Hardware
+ |
+ v
+Data Center Infrastructure
 ```
 
-while I manage things inside my EC2 instance such as:
+But I am still responsible for managing things inside my EC2 instance.
+
+For example:
 
 ```text
-EC2
- ↓
-Operating System
- ↓
-Packages
- ↓
-Application
- ↓
-My Workload
+My EC2 Instance
+       |
+       v
+ Operating System
+       |
+       v
+   OS Updates
+       |
+       v
+   Packages
+       |
+       v
+ Applications
+       |
+       v
+ My Workloads
 ```
+
+So I understood that EC2 does not mean AWS manages everything for me.
+
+I still need to maintain the operating system, install dependencies, configure applications, and manage my workloads.
 
 ---
 
-# 10. 💰 Cost Advantage
+## 6. Cost Advantage of EC2
 
-Another major reason to use cloud computing is:
+Another important reason to use EC2 is cost flexibility.
 
-> **Cost flexibility**
+Suppose I purchase a physical server.
 
-Imagine I buy a physical server.
+I need to pay for it whether I use it continuously or not.
 
-Once I purchase it, I have already paid for it whether I am using it or not.
-
-Cloud computing provides a **pay-as-you-go** model.
-
-Conceptually:
+But cloud computing provides a pay-as-you-go model for many resources.
 
 ```text
-Use EC2
-   ↓
-Pay for usage
+Create EC2
+     |
+     v
+Use Resources
+     |
+     v
+Pay According to Applicable Pricing
 ```
 
-This allows me to provision resources when I need them instead of purchasing fixed physical capacity upfront.
+I can create resources when I need them instead of purchasing physical hardware in advance.
 
----
+### Example: Day and Night
 
-# 11. 🛑 Example — Night Time
+Suppose my application is needed only during working hours.
 
-Suppose my application is only needed during working hours.
-
-Conceptually:
+During the day:
 
 ```text
-DAY
- ↓
 EC2 Running
- ↓
-Application available
+     |
+     v
+Application Available
 ```
 
 At night:
 
 ```text
-NIGHT
- ↓
-EC2 stopped
- ↓
-No compute usage while stopped
+EC2 Stopped
+     |
+     v
+Compute Usage Stops
 ```
 
-This can help optimize costs.
+This can help reduce compute costs.
 
-The same idea can apply during periods when nobody needs the servers, such as certain holidays or business shutdown periods.
-
-### ⚠️ Important
-
-Stopping an EC2 instance does **not necessarily mean every related AWS charge becomes zero**.
-
-For example, attached storage can still incur charges.
-
-So I should always understand what resources I am paying for.
+**Important:** Stopping an EC2 instance does not necessarily stop all charges. Attached EBS storage and other associated resources may still incur charges.
 
 ---
 
-# 12. 🧠 Two Major Reasons for EC2
+## 7. Main EC2 Instance Categories
 
-The two main reasons I should remember are:
-
-```text
-EC2
- |
- ├── Reduced infrastructure management
- |
- └── Cost flexibility
-```
-
-That's the main **WHY**.
-
----
-
-# 13. 🧩 EC2 Instance Types
-
-Not every application needs the same resources.
+I learned that different applications require different computing resources.
 
 For example:
 
-### Application A
+- Some applications need more CPU.
+- Some applications need more RAM.
+- Some applications need high storage performance.
+- Some applications need GPUs.
 
-Needs a balanced amount of:
+AWS provides different EC2 instance categories to handle these requirements.
 
-```text
-CPU
-RAM
-```
+The five main categories I learned are:
 
-### Application B
-
-Needs a lot of CPU.
-
-### Application C
-
-Needs a lot of RAM.
-
-### Application D
-
-Needs high storage performance.
-
-### Application E
-
-Needs GPUs/accelerators.
-
-So AWS provides different EC2 categories.
-
----
-
-# 14. 🏷️ Main EC2 Instance Categories
-
-The five categories from the lesson are:
-
-```text
 1. General Purpose
 2. Compute Optimized
 3. Memory Optimized
 4. Storage Optimized
 5. Accelerated Computing
-```
 
----
+### 1. General Purpose
 
-# 15. 1️⃣ General Purpose
+General Purpose instances provide a balanced combination of CPU, RAM, and networking resources.
 
-General Purpose provides a balanced combination of:
-
-```text
-CPU
-RAM
-Networking
-```
-
-It is suitable for general workloads.
-
-For the practicals, we mostly use general-purpose instances.
-
-I can think:
+They are suitable for general workloads.
 
 ```text
-Normal workload
-      ↓
+Normal Workload
+      |
+      v
 General Purpose
 ```
 
----
+### 2. Compute Optimized
 
-# 16. 2️⃣ Compute Optimized
+Compute Optimized instances are designed for applications that require high CPU performance.
 
-Compute Optimized instances are designed for workloads requiring strong CPU performance.
+Examples:
 
-Think:
+- CPU-intensive applications.
+- Batch processing.
+- High-performance computing workloads.
 
 ```text
-CPU-heavy application
-       ↓
-Compute Optimized
+CPU-Intensive Workload
+         |
+         v
+  Compute Optimized
 ```
+
+### 3. Memory Optimized
+
+Memory Optimized instances are designed for applications that require large amounts of RAM.
+
+They are useful when applications process large datasets in memory.
+
+```text
+RAM-Intensive Workload
+          |
+          v
+   Memory Optimized
+```
+
+### 4. Storage Optimized
+
+Storage Optimized instances are designed for workloads that require high-performance storage and disk I/O.
+
+```text
+Storage-Intensive Workload
+            |
+            v
+     Storage Optimized
+```
+
+### 5. Accelerated Computing
+
+Accelerated Computing instances use specialized hardware such as GPUs and other accelerators.
+
+They are useful for:
+
+- Machine Learning.
+- Artificial Intelligence.
+- Graphics processing.
+- Specialized computations.
+
+```text
+GPU / Accelerator Workload
+            |
+            v
+    Accelerated Computing
+```
+
+### Quick Revision
+
+| Instance Category | Main Purpose |
+|---|---|
+| General Purpose | Balanced CPU and RAM |
+| Compute Optimized | CPU-intensive workloads |
+| Memory Optimized | RAM-intensive workloads |
+| Storage Optimized | High storage performance |
+| Accelerated Computing | GPU and specialized computing |
+
+**My Understanding:** I should choose an EC2 instance type according to the resource requirements of my application.
+
+---
+
+## 8. What is an AWS Region?
+
+AWS has infrastructure in different parts of the world.
+
+For example:
+
+- India
+- USA
+- Europe
+- Singapore
+- Australia
+
+AWS divides its global infrastructure into geographical areas called **Regions**.
+
+### Simple Definition
+
+**An AWS Region is a geographical area where AWS operates its infrastructure.**
 
 Examples include:
-
-* CPU-intensive applications
-* Batch processing
-* High-performance computing workloads
-
----
-
-# 17. 3️⃣ Memory Optimized
-
-Memory Optimized instances are designed for applications requiring large amounts of RAM.
-
-Think:
-
-```text
-RAM-heavy application
-       ↓
-Memory Optimized
-```
-
-They are useful for workloads that process large datasets in memory.
-
----
-
-# 18. 4️⃣ Storage Optimized
-
-Storage Optimized instances are designed for workloads requiring high-performance local storage or high disk I/O.
-
-Think:
-
-```text
-Storage / Disk I/O heavy
-          ↓
-Storage Optimized
-```
-
----
-
-# 19. 5️⃣ Accelerated Computing
-
-Accelerated Computing uses specialized hardware accelerators such as GPUs or other accelerators.
-
-Useful for:
-
-```text
-Machine Learning
-AI
-Graphics
-Specialized computation
-```
-
-Think:
-
-```text
-GPU / Accelerator workload
-          ↓
-Accelerated Computing
-```
-
----
-
-# 20. 🧠 How Do I Choose an Instance Type?
-
-The main idea is:
-
-> **I choose the instance type according to the application's resource requirements.**
-
-```text
-Normal application
-      ↓
-General Purpose
-
-CPU-intensive
-      ↓
-Compute Optimized
-
-RAM-intensive
-      ↓
-Memory Optimized
-
-Storage-intensive
-      ↓
-Storage Optimized
-
-GPU / accelerator workload
-      ↓
-Accelerated Computing
-```
-
-I don't need to memorize every EC2 family right now.
-
-I need to understand **the categories and their purpose**.
-
----
-
-# 21. 🌍 AWS Regions
-
-AWS has infrastructure around the world.
-
-Examples include locations such as:
-
-```text
-India
-USA
-Europe
-Singapore
-Australia
-```
-
-AWS divides its global infrastructure into geographical **Regions**.
-
-A Region is:
-
-> **A geographical area where AWS has infrastructure.**
-
-Examples from the lesson include:
 
 ```text
 Mumbai
@@ -572,387 +421,232 @@ Sydney
 Singapore
 ```
 
+Each Region operates independently from other Regions.
+
 ---
 
-# 22. 🤔 Why Do I Choose a Region?
+## 9. Why Do I Need to Choose a Region?
 
-There are two major reasons emphasized in the lesson.
+I understood two important reasons for selecting an AWS Region.
 
-## 1. Data requirements / compliance
+### 1. Data Requirements and Compliance
 
-Suppose I work with a European bank.
+Suppose I am working with a European bank.
 
-The customer may require data to remain within a particular geographical area because of regulatory or organizational requirements.
+The organization may have regulatory or business requirements that require certain data to remain within a particular geographical area.
 
-So I may select an appropriate European AWS Region.
-
-Conceptually:
+In that situation, I need to select an appropriate AWS Region.
 
 ```text
 European Customer
-       ↓
+       |
+       v
 European AWS Region
 ```
 
----
+### 2. Latency
 
-# 23. ⚡ 2. Latency
+Another important reason is latency.
 
-Another important reason is:
+**Latency is the time taken for data or a request to travel between the client and the server.**
 
-> **Latency**
+For example, suppose I am in India.
 
-Latency is the time taken for communication between the user and the application/server.
-
-For example:
+If my application server is located in Mumbai, the communication distance may be shorter compared to a server located in the USA.
 
 ```text
-User
- ↓
+User in India
+      |
+      v
 Mumbai Server
+      |
+      v
+Shorter Network Distance
 ```
-
-If the user is in India, the communication distance may be relatively small.
 
 But:
 
 ```text
-User in USA
-      ↓
-Server in Mumbai
+User in India
+      |
+      v
+USA Server
+      |
+      v
+Longer Network Distance
 ```
 
-The communication has to travel much farther.
+A longer network distance can increase latency.
 
-That can increase latency.
+Therefore, selecting a Region closer to my users can help improve application response times, although actual latency also depends on network routing and other factors.
 
-So:
-
-> **Lower latency generally means faster communication between the client and the application.**
+**My Understanding: Region selection matters for latency, data residency, compliance, and cost.**
 
 ---
 
-# 24. 🧠 Simple Latency Example
+## 10. What is an Availability Zone?
 
-I can think about it like ordering something.
-
-Nearby shop:
-
-```text
-You → Shop
-      ↓
-Short distance
-      ↓
-Faster
-```
-
-Far-away shop:
-
-```text
-You → Shop
-      ↓
-Long distance
-      ↓
-More travel time
-```
-
-Networking works in a similar way.
-
----
-
-# 25. 🌍 Availability Zones
-
-Inside an AWS Region, there are multiple:
-
-> **Availability Zones (AZs)**
-
-I can visualize it like:
-
-```text
-              AWS Region
-                   |
-        ┌──────────┼──────────┐
-        ↓          ↓          ↓
-       AZ-A       AZ-B       AZ-C
-```
+Inside an AWS Region, there are multiple Availability Zones.
 
 An Availability Zone consists of one or more discrete data centers with redundant power, networking, and connectivity.
 
-The important thing to remember is:
+I can understand the structure like this:
 
-> **A Region contains multiple Availability Zones.**
+```text
+                 AWS Region
+                      |
+          -------------------------
+          |           |           |
+          v           v           v
+         AZ-A        AZ-B        AZ-C
+```
+
+The important relationship is:
+
+**One Region contains multiple Availability Zones.**
 
 ---
 
-# 26. 🤔 Why Do We Need Availability Zones?
+## 11. Why Do We Need Availability Zones?
 
-Suppose I deploy my entire application in only one Availability Zone:
+Suppose I deploy my entire application in only one Availability Zone.
 
 ```text
-Region
-  ↓
-AZ-A
-  ↓
-Application
+AWS Region
+     |
+     v
+   AZ-A
+     |
+     v
+ Application
 ```
 
 If that Availability Zone experiences a failure, my application may become unavailable.
 
-To improve availability, I can distribute the application across multiple AZs:
+To improve availability and resilience, I can deploy my application across multiple Availability Zones.
+
+For example:
 
 ```text
-                 Region
-                   |
-            ┌──────┴──────┐
-            ↓             ↓
-           AZ-A          AZ-B
-            ↓             ↓
-          App-1         App-2
+                  AWS Region
+                       |
+                ---------------
+                |             |
+                v             v
+               AZ-A          AZ-B
+                |             |
+                v             v
+             App-1          App-2
 ```
 
-If one AZ has a problem, another AZ can potentially continue serving traffic, depending on how the application is designed.
+If one Availability Zone experiences a problem, the application in another Availability Zone may continue serving users, depending on how the application is designed.
+
+This helps reduce the risk of a single point of failure.
 
 ---
 
-# 27. 🔥 Region vs Availability Zone
+## 12. Region vs Availability Zone
 
 This is an important interview question.
 
-| Region                          | Availability Zone                 |
-| ------------------------------- | --------------------------------- |
-| Geographical area               | Isolated location within a Region |
-| Contains multiple AZs           | Belongs to one Region             |
-| Used for geographical placement | Used for availability/resilience  |
-| Example: Mumbai Region          | Individual AZ within Mumbai       |
+| Region | Availability Zone |
+|---|---|
+| A geographical area. | An isolated location within a Region. |
+| Contains multiple Availability Zones. | Belongs to one Region. |
+| Used for geographical placement. | Used to improve availability and resilience. |
+| Example: Mumbai Region. | An individual AZ within Mumbai Region. |
 
-### Easy memory trick
+### Easy Way to Remember
 
-> **Region = Geographical area**
+**Region = Geographical area.**
 
-> **AZ = Separate infrastructure location inside that Region**
+**Availability Zone = Isolated infrastructure location inside a Region.**
 
 ---
 
-# 28. 🏗️ Practical — Create an EC2 Instance
+## 13. Practical – Creating an EC2 Instance
 
-Now I follow the practical.
+After understanding the concepts, I moved to the practical.
 
-The basic flow is:
+I followed these steps to create my first EC2 instance.
+
+### Step 1: Open AWS Console
+
+I logged in to the AWS Management Console.
+
+Then I searched for:
 
 ```text
-AWS Console
-     ↓
 EC2
-     ↓
+```
+
+I opened the EC2 service.
+
+### Step 2: Launch Instance
+
+I navigated to:
+
+```text
+EC2
+ |
+ v
 Instances
-     ↓
+ |
+ v
 Launch Instance
 ```
 
----
+### Step 3: Give the Instance a Name
 
-# 29. 🏷️ Step 1 — Name the Instance
+I provided a name to identify my instance.
 
-I give the instance a name.
-
-Example:
+For example:
 
 ```text
 my-first-ec2
 ```
 
-The name is mainly used to identify the instance in the AWS console.
-
----
-
-# 30. 🐧 Step 2 — Choose an Operating System
+### Step 4: Choose an Operating System
 
 An EC2 instance needs an operating system.
 
-Examples:
+Some available options include:
 
-```text
-Ubuntu
-Amazon Linux
-Windows
-```
+- Ubuntu.
+- Amazon Linux.
+- Windows.
 
-For this practical, I use:
+For this practical, I selected Ubuntu.
 
-```text
-Ubuntu
-```
+### Step 5: Choose Instance Type
 
----
+Next, I selected an instance type.
 
-# 31. 🖥️ Step 3 — Choose Instance Type
-
-Now I select an EC2 instance type.
-
-For the practicals, we generally use:
-
-> **General Purpose**
+For basic practicals, I generally use a suitable General Purpose instance.
 
 The instance type determines resources such as:
 
-```text
-vCPU
-Memory
-Network performance
-```
+- vCPU.
+- Memory.
+- Network performance.
 
-It also affects pricing.
+It also affects the cost.
 
----
+### Step 6: Configure Key Pair
 
-# 32. 🔑 Step 4 — Key Pair
+AWS asks me to create or select a key pair.
 
-This is extremely important.
+This is important because I need it to connect securely to my EC2 instance.
 
-AWS asks me to create or select a:
+### Step 7: Configure Networking
 
-> **Key Pair**
+For this practical, I followed the networking configuration demonstrated in the lesson.
 
-A key pair contains:
+I will understand VPCs, subnets, security groups, and routing in more detail in upcoming lessons.
 
-```text
-Public Key
-Private Key
-```
+### Step 8: Configure Storage
 
-Think:
-
-```text
-Key Pair
-   |
-   ├── Public Key
-   └── Private Key
-```
-
----
-
-# 33. 🔐 Public Key vs Private Key
-
-The **public key** goes with the server.
-
-The **private key** stays with me.
-
-Conceptually:
-
-```text
-AWS EC2
-   ↓
-Public Key
-```
-
-My computer:
-
-```text
-My Computer
-     ↓
-Private Key
-```
-
-When I connect:
-
-```text
-My Computer
-     |
-     | Private Key
-     ↓
-    EC2
-     |
-     | Public Key
-```
-
-The keys work together to authenticate me.
-
----
-
-# 34. ⚠️ Protect the Private Key
-
-This is extremely important.
-
-My `.pem` file is sensitive.
-
-Example:
-
-```text
-AWS-login.pem
-```
-
-I should:
-
-```text
-❌ Never upload it publicly
-❌ Never commit it to GitHub
-❌ Never share it with strangers
-❌ Never put it in my application repository
-```
-
-I need to keep the private key secure.
-
----
-
-# 35. 🗝️ Creating the Key Pair
-
-The practical demonstrates:
-
-```text
-Create New Key Pair
-```
-
-Then:
-
-```text
-RSA
-```
-
-I can name it something like:
-
-```text
-AWS-login
-```
-
-AWS downloads:
-
-```text
-AWS-login.pem
-```
-
-I must keep this file safe.
-
----
-
-# 36. 🌐 Step 5 — Network Settings
-
-For this particular lesson, the teacher says not to change the networking settings because networking will be covered in future lessons.
-
-Later I will learn about:
-
-* VPC
-* Subnets
-* Security Groups
-* Routing
-* Route Tables
-* Firewalls
-* Public/private networking
-
-For today's practical, I follow the default configuration shown by the teacher.
-
----
-
-# 37. 💾 Storage
-
-EC2 provides storage for the instance.
-
-The practical shows:
-
-```text
-8 GB
-```
-
-The important idea is that I can configure storage according to my requirement.
+I also selected the required storage size.
 
 For example:
 
@@ -961,30 +655,27 @@ For example:
 20 GB
 50 GB
 100 GB
-...
 ```
 
-The exact available options depend on the selected configuration.
+The available options depend on the selected configuration.
 
----
+### Step 9: Launch Instance
 
-# 38. 🚀 Step 6 — Launch the Instance
-
-After configuring the required options:
+After configuring everything, I clicked:
 
 ```text
 Launch Instance
 ```
 
-AWS starts creating the EC2 instance.
+AWS started creating my EC2 instance.
 
-Initially it may show:
+Initially, its state may show:
 
 ```text
 Pending
 ```
 
-Then eventually:
+After successful creation:
 
 ```text
 Running
@@ -992,131 +683,179 @@ Running
 
 ---
 
-# 39. 🟢 Instance Running
+## 14. What is an EC2 Key Pair?
 
-Once the instance is running, I can click the instance ID.
+A key pair is commonly used to securely authenticate when connecting to an EC2 instance.
 
-I can see information such as:
+It contains two keys:
+
+1. Public Key.
+2. Private Key.
 
 ```text
-Public IPv4 address
-Private IPv4 address
+          Key Pair
+              |
+       -------------
+       |           |
+       v           v
+   Public Key  Private Key
 ```
 
-Both are important.
+The public key is stored on the EC2 instance, while I keep the private key securely on my computer.
+
+When I connect using SSH, these keys work together to authenticate me.
+
+### Public Key
+
+The public key is associated with the EC2 instance.
+
+### Private Key
+
+The private key stays with me.
+
+For example:
+
+```text
+AWS EC2
+   |
+   v
+Public Key
+```
+
+```text
+My Computer
+     |
+     v
+Private Key (.pem)
+```
 
 ---
 
-# 40. 🌐 Public IP Address
+## 15. Why Should I Protect My .pem File?
 
-The **public IP address** can be used for communication with the instance from outside, when the network and security configuration allows it.
+During the practical, AWS downloaded a private key file.
 
-Conceptually:
+For example:
 
 ```text
-Your Laptop
-     |
-  Internet
-     |
-  Public IP
-     |
-    EC2
+AWS-login.pem
 ```
 
-This is what I use in the practical when connecting to the EC2 instance from my laptop.
+This file is sensitive because it is used for authentication.
+
+I should never:
+
+- Upload it publicly.
+- Commit it to GitHub.
+- Share it with strangers.
+- Store it inside a public application repository.
+
+I should keep my private key secure.
 
 ---
 
-# 41. 🔒 Private IP Address
+## 16. What is a Public IP Address?
 
-The private IP is used within the AWS networking environment.
+After launching my EC2 instance, I can see its public IPv4 address.
 
-Conceptually:
+A public IP address can be used to communicate with the EC2 instance from external networks when the network and security configuration allows it.
+
+For example:
+
+```text
+My Laptop
+    |
+    v
+Internet
+    |
+    v
+Public IP
+    |
+    v
+EC2 Instance
+```
+
+I use this address when connecting to my EC2 instance from my laptop.
+
+---
+
+## 17. What is a Private IP Address?
+
+A private IP address is used for communication within private networking environments.
+
+For example:
 
 ```text
 AWS Network
      |
- Private IP
+     v
+Private IP
      |
-    EC2
+     v
+EC2 Instance
 ```
 
-For now, I remember:
+### Public IP vs Private IP
 
-> **Public IP → external connectivity**
+| Public IP | Private IP |
+|---|---|
+| Used for external network communication. | Used for private network communication. |
+| Can be reachable over the internet when properly configured. | Not directly reachable from the public internet. |
+| Useful for external access. | Useful for internal AWS communication. |
 
-> **Private IP → internal AWS networking**
+**My Understanding:**
 
-More detailed networking will come later.
+Public IP = External connectivity.
+
+Private IP = Internal network communication.
 
 ---
 
-# 42. 💻 Connecting to EC2
+## 18. How Do I Connect to EC2?
 
-Now that my EC2 instance is running, I need to log into it.
+After my EC2 instance is running, I need to connect to it.
 
-The method depends on my operating system.
+The connection method depends on my operating system.
 
-### Mac/Linux
+For example:
 
-I can use:
+**Mac/Linux:**
+- Terminal.
 
-```text
-Terminal
-```
+**Windows:**
+- PowerShell or Windows Terminal.
+- PuTTY.
+- MobaXterm.
 
-### Windows
-
-I can use tools such as:
-
-```text
-PuTTY
-MobaXterm
-```
-
-The teacher also demonstrated MobaXterm as a convenient option.
+For the Ubuntu EC2 instance, I use SSH.
 
 ---
 
-# 43. 🔐 SSH Connection
+## 19. What is SSH?
 
-For the Ubuntu EC2 instance, I use:
+SSH stands for **Secure Shell**.
 
-> **SSH — Secure Shell**
+It is a network protocol used to securely connect to and manage remote machines.
 
-The basic command is:
+For my EC2 practical, I use SSH to connect from my laptop to the Ubuntu server.
+
+The command is:
 
 ```bash
 ssh -i AWS-login.pem ubuntu@PUBLIC_IP
 ```
 
-I need to understand every part.
+Let's understand each part.
 
-### `ssh`
+| Command | Meaning |
+|---|---|
+| `ssh` | Secure Shell connection. |
+| `-i` | Specifies the private key file. |
+| `AWS-login.pem` | My private key file. |
+| `ubuntu` | Username of the remote server. |
+| `PUBLIC_IP` | Public IP address of my EC2 instance. |
 
-Means:
-
-> Secure Shell
-
-It is used to connect to a remote machine securely.
-
-### `-i`
-
-Specifies the identity/private key file.
-
-### `AWS-login.pem`
-
-My private key.
-
-### `ubuntu`
-
-The username.
-
-### `PUBLIC_IP`
-
-The EC2 instance's public IP address.
-
-So the general structure is:
+The general command structure is:
 
 ```bash
 ssh -i key.pem username@server-ip
@@ -1124,33 +863,33 @@ ssh -i key.pem username@server-ip
 
 ---
 
-# 44. 👤 Why `ubuntu`?
+## 20. Why Do I Use Ubuntu as the Username?
 
-Because I created an **Ubuntu EC2 instance**.
+Because I selected an Ubuntu operating system while creating my EC2 instance.
 
-Ubuntu images generally provide a default login user named:
+Ubuntu images generally use:
 
 ```text
 ubuntu
 ```
 
-So:
+as their default login username.
+
+Therefore:
 
 ```text
 ubuntu@PUBLIC_IP
 ```
 
-means:
+means I am connecting to the server using the Ubuntu user.
 
-> Connect as the `ubuntu` user to that server.
-
-Different operating-system images can have different default usernames.
+Different operating system images may have different default usernames.
 
 ---
 
-# 45. 🚨 `.pem` Permission Error
+## 21. What is chmod 600?
 
-When I try to use the private key, SSH may complain that its permissions are too open.
+Sometimes, when I try connecting to EC2, SSH displays an error saying that the private key permissions are too open.
 
 For example:
 
@@ -1158,35 +897,27 @@ For example:
 Permissions for 'AWS-login.pem' are too open
 ```
 
-Why?
+This happens because SSH expects the private key to be protected from access by other users.
 
-Because the private key is sensitive.
-
-Linux permissions need to be restrictive enough so other users cannot access the private key.
-
----
-
-# 46. 🔢 `chmod 600`
-
-The teacher uses:
+To fix this, I use:
 
 ```bash
 chmod 600 AWS-login.pem
 ```
 
-This changes the permissions of the private key.
-
-I can understand `600` like this:
+### Understanding 600
 
 ```text
 600
  |
- ├── Owner  → read + write
- ├── Group  → no permissions
- └── Others → no permissions
+ +---- Owner  → Read + Write
+ |
+ +---- Group  → No Permission
+ |
+ +---- Others → No Permission
 ```
 
-Or:
+In Linux permission format:
 
 ```text
 Owner  → rw-
@@ -1194,59 +925,55 @@ Group  → ---
 Others → ---
 ```
 
-This protects the private key.
+This makes the private key accessible only to its owner for reading and writing.
 
----
-
-# 47. 🔐 Connect Again
-
-After fixing the permissions:
+After changing the permissions, I connect again:
 
 ```bash
 ssh -i AWS-login.pem ubuntu@PUBLIC_IP
 ```
 
-The SSH connection succeeds.
-
-🎉 Now I am **inside the EC2 instance**.
+If the username, key, network, and security configuration are correct, the SSH connection should succeed.
 
 ---
 
-# 48. 🖥️ I Am Now Inside the Server
+## 22. Now I Am Inside the EC2 Instance
 
-My terminal is now interacting with the remote EC2 server.
+After connecting successfully, my terminal is now interacting with the remote Ubuntu server.
 
-I can verify the current user:
+To check which user I am logged in as, I use:
 
 ```bash
 whoami
 ```
 
-It returns:
+Output:
 
 ```text
 ubuntu
 ```
 
-This tells me that I am currently logged in as the Ubuntu user.
+This confirms that I am logged in as the Ubuntu user.
 
 ---
 
-# 49. 👑 Switching to Root
+## 23. What is sudo?
 
-The teacher also demonstrates switching to root.
+I also learned about `sudo`.
 
-Conceptually:
+`sudo` allows an authorized user to execute commands with elevated privileges.
 
-```text
-ubuntu user
-     ↓
-   sudo
-     ↓
-   root
+For example:
+
+```bash
+sudo apt update
 ```
 
-One command shown is:
+This runs the package update command with elevated privileges.
+
+### Switching to Root
+
+The teacher also demonstrated:
 
 ```bash
 sudo su -
@@ -1254,31 +981,18 @@ sudo su -
 
 This switches to a root shell.
 
-Root has very high privileges, so I need to use it carefully.
+Root has very high privileges, so I should use it carefully.
+
+**My Understanding:**
+
+- `sudo` = Execute a command with elevated privileges.
+- `root` = The superuser with extensive system privileges.
 
 ---
 
-# 50. 🔑 What is `sudo`?
+## 24. Updating Ubuntu Packages
 
-`sudo` allows an authorized user to execute a command with elevated privileges.
-
-For example:
-
-```bash
-sudo apt update
-```
-
-means:
-
-> Run `apt update` with elevated privileges.
-
-If I am already root, I generally don't need `sudo`.
-
----
-
-# 51. 📦 Update Packages
-
-After logging into a new Ubuntu instance, the teacher updates the package repository information.
+After connecting to a new Ubuntu EC2 instance, I first update the package information.
 
 Command:
 
@@ -1286,116 +1000,81 @@ Command:
 sudo apt update
 ```
 
-If I am root:
+If I am already logged in as root, I can use:
 
 ```bash
 apt update
 ```
 
-This refreshes the package information available from the configured repositories.
+This refreshes the package information from the configured repositories.
+
+It helps me install the required packages using the latest available repository information.
 
 ---
 
-# 52. ☕ Install Java
+## 25. Installing Java
 
-The application I am going to deploy is:
+The application I am going to deploy in this practical is Jenkins.
 
-> **Jenkins**
+Jenkins requires Java to run.
 
-Jenkins requires Java.
+So, I first install Java.
 
-So I first install Java.
-
-The command demonstrated is:
+The command demonstrated in the lesson is:
 
 ```bash
 sudo apt install openjdk-11-jdk
 ```
 
-Then verify:
+After installation, I verify the Java version:
 
 ```bash
 java --version
 ```
 
-If Java is installed correctly, I should see its version.
+If Java is installed successfully, I should see its version information.
 
 ---
 
-# 53. 🔧 Install Jenkins
+## 26. Installing Jenkins on EC2
 
-Now I install Jenkins according to the Jenkins installation instructions for Ubuntu.
+After installing Java, I move to Jenkins installation.
 
-The overall flow from the lesson is:
+The overall process is:
 
 ```text
-Jenkins
-   ↓
-Installation
-   ↓
-Linux
-   ↓
+EC2 Instance
+     |
+     v
 Ubuntu
+     |
+     v
+Update Packages
+     |
+     v
+Install Java
+     |
+     v
+Install Jenkins
 ```
 
-The important thing for me is not memorizing every installation command.
+I learned that Jenkins can be installed directly inside an EC2 instance.
 
-The important DevOps idea is:
-
-```text
-EC2
- ↓
-Login
- ↓
-Update OS
- ↓
-Install dependencies
- ↓
-Install application
-```
-
-This is a common type of task I can perform on an EC2 server.
+This is a common example of deploying a DevOps tool on a cloud server.
 
 ---
 
-# 54. 🚀 Jenkins on EC2
+## 27. Checking Jenkins Status
 
-After installation, the setup looks like:
+After installing Jenkins, I need to verify whether the service is running.
 
-```text
-AWS EC2
-   |
-   ↓
-Ubuntu
-   |
-   ↓
-Java
-   |
-   ↓
-Jenkins
-```
-
-So Jenkins is running **inside the EC2 instance**.
-
----
-
-# 55. 🔍 Check Jenkins Status
-
-I need to verify whether Jenkins is running.
-
-Command:
+I use:
 
 ```bash
 systemctl status jenkins
 ```
 
-This tells me whether the Jenkins service is:
-
-```text
-active
-inactive
-failed
-```
+This command displays the current status of the Jenkins service.
 
 For example:
 
@@ -1403,535 +1082,291 @@ For example:
 Active: active (running)
 ```
 
-means Jenkins is running.
+This indicates that Jenkins is running.
+
+Other possible states include:
+
+- Active.
+- Inactive.
+- Failed.
+
+This is useful when troubleshooting services on Linux servers.
 
 ---
 
-# 56. 🌍 Access Jenkins From My Laptop
+## 28. Accessing Jenkins From My Browser
 
-Now I have:
+Now Jenkins is running inside my EC2 instance.
 
-```text
-Your Laptop
-      |
-   Internet
-      |
-     AWS
-      |
-     EC2
-      |
-   Jenkins
-```
+But I want to access it from my laptop browser.
 
-Jenkins is running inside the EC2 instance.
-
-But I want to open Jenkins from my laptop browser.
-
-For this to work, the network/security configuration needs to allow traffic to Jenkins's listening port.
-
-This is where **Security Groups and networking** become important.
-
-The key idea is:
+The basic architecture looks like this:
 
 ```text
-Browser
-   ↓
+My Laptop
+    |
+    v
 Internet
-   ↓
+    |
+    v
 EC2 Public IP
-   ↓
-Allowed port
-   ↓
-Jenkins
+    |
+    v
+Allowed Network Port
+    |
+    v
+Jenkins Application
 ```
 
-If the required traffic is not allowed, Jenkins can be running correctly while I still cannot access it from outside.
+For external access, the required network traffic must be allowed.
+
+This includes configuring the appropriate Security Group inbound rule and ensuring Jenkins is listening on the expected port.
+
+If Jenkins is running correctly but the required traffic is blocked, I may not be able to access it from my browser.
+
+I will learn more about Security Groups and AWS networking in upcoming lessons.
 
 ---
 
-# 57. 🔥 Complete Day 3 Practical Flow
+## 29. Complete Day 3 Practical Flow
 
-This is the complete practical:
-
-```text
-AWS Console
-     ↓
-EC2
-     ↓
-Launch Instance
-     ↓
-Choose Ubuntu
-     ↓
-Choose Instance Type
-     ↓
-Create / Select Key Pair
-     ↓
-Configure Networking
-     ↓
-Configure Storage
-     ↓
-Launch
-     ↓
-Instance Running
-     ↓
-Get Public IP
-     ↓
-SSH
-     ↓
-EC2 Server
-     ↓
-ubuntu user
-     ↓
-Update packages
-     ↓
-Install Java
-     ↓
-Install Jenkins
-     ↓
-Check Jenkins
-     ↓
-Configure access
-     ↓
-Open Jenkins from browser
-```
-
----
-
-# 58. 🧠 EC2 — Complete Mental Model
-
-I understand EC2 like this:
+This is the complete process I followed today.
 
 ```text
-                         AWS
-                          |
-                         EC2
-                          |
-              Elastic Compute Cloud
-                          |
-              ┌───────────┼───────────┐
-              ↓           ↓           ↓
-           Elastic      Cloud       Compute
-              |           |           |
-        Adjustable      AWS       Virtual Server
-        Resources     Platform
-                          |
-                   ┌──────┼──────┐
-                   ↓      ↓      ↓
-                  CPU    RAM   Storage
-```
-
----
-
-# 59. 🌍 AWS Global Structure
-
-I remember the geographical structure like:
-
-```text
-                         AWS
-                          |
-        ┌─────────────────┼─────────────────┐
-        ↓                 ↓                 ↓
-     Region             Region            Region
-        |
-    ┌───┴───┐
-    ↓       ↓
-   AZ-A    AZ-B
-    ↓       ↓
- Servers  Servers
-```
-
-The important relationship:
-
-```text
-AWS
- ↓
-Region
- ↓
-Availability Zones
- ↓
-Infrastructure
+AWS Management Console
+          |
+          v
+         EC2
+          |
+          v
+    Launch Instance
+          |
+          v
+    Choose Ubuntu
+          |
+          v
+  Choose Instance Type
+          |
+          v
+     Create Key Pair
+          |
+          v
+  Configure Networking
+          |
+          v
+   Configure Storage
+          |
+          v
+    Launch Instance
+          |
+          v
+    Instance Running
+          |
+          v
+      Get Public IP
+          |
+          v
+     Connect Using SSH
+          |
+          v
+       Ubuntu Server
+          |
+          v
+      Update Packages
+          |
+          v
+      Install Java
+          |
+          v
+     Install Jenkins
+          |
+          v
+    Check Jenkins Status
+          |
+          v
+   Configure External Access
+          |
+          v
+     Open Jenkins Browser
 ```
 
 ---
 
-# 60. 🎯 EC2 Instance Types — Quick Revision
+## 30. Day 3 – Quick Revision
 
-```text
-General Purpose
-       ↓
-Balanced CPU + RAM
-
-Compute Optimized
-       ↓
-CPU intensive
-
-Memory Optimized
-       ↓
-RAM intensive
-
-Storage Optimized
-       ↓
-Storage / I/O intensive
-
-Accelerated Computing
-       ↓
-GPU / specialized acceleration
-```
+| Concept | What I Learned |
+|---|---|
+| EC2 | AWS service for creating virtual servers. |
+| Elastic | Ability to adjust resources according to requirements. |
+| Compute | CPU, RAM, storage, and computing resources. |
+| Instance Types | Different configurations for different workloads. |
+| Region | Geographical area containing AWS infrastructure. |
+| Availability Zone | Isolated infrastructure location within a Region. |
+| Key Pair | Public and private keys used for authentication. |
+| Public IP | Address used for external network communication. |
+| Private IP | Address used for private network communication. |
+| SSH | Secure Shell protocol for remote connections. |
+| chmod 600 | Restricts file access to the owner. |
+| sudo | Executes commands with elevated privileges. |
+| apt update | Refreshes package information. |
+| Jenkins | DevOps automation server installed on EC2. |
 
 ---
 
-# 61. 🎯 Region vs AZ — Quick Revision
+## 31. Cloud Support / DevOps Interview Questions
 
-### REGION
+### Q1. What is EC2?
 
-```text
-Region
- ↓
-Geographical area
- ↓
-Contains multiple Availability Zones
-```
+EC2 stands for Elastic Compute Cloud. It is an AWS service that provides virtual servers in the cloud.
 
-### AVAILABILITY ZONE
+### Q2. Why do we use EC2?
 
-```text
-Availability Zone
- ↓
-Isolated infrastructure location
- ↓
-Located inside a Region
- ↓
-Used to improve availability/resilience
-```
+We use EC2 to provision virtual servers without purchasing and managing the underlying physical server infrastructure ourselves.
 
----
+### Q3. What are the five main EC2 instance categories?
 
-# 62. 🎯 EC2 Creation — Quick Revision
+General Purpose, Compute Optimized, Memory Optimized, Storage Optimized, and Accelerated Computing.
 
-```text
-Choose Region
-     ↓
-Launch Instance
-     ↓
-Choose OS
-     ↓
-Choose Instance Type
-     ↓
-Key Pair
-     ↓
-Networking
-     ↓
-Storage
-     ↓
-Launch
-```
+### Q4. What is an AWS Region?
 
----
+An AWS Region is a geographical area where AWS operates its infrastructure.
 
-# 63. 🔐 EC2 Connection — Quick Revision
+### Q5. What is an Availability Zone?
 
-```text
-EC2 Running
-     ↓
-Public IP
-     ↓
-Private Key
-     ↓
-SSH
-     ↓
-Ubuntu User
-     ↓
-EC2 Server
-```
+An Availability Zone is an isolated location within an AWS Region that helps improve application availability and resilience.
 
-Command:
+### Q6. Why do we deploy applications across multiple Availability Zones?
+
+To improve availability and reduce the impact of a failure in a single Availability Zone.
+
+### Q7. What is latency?
+
+Latency is the time taken for data or a request to travel between the client and the server.
+
+### Q8. What is a key pair in EC2?
+
+An EC2 key pair consists of a public key and a private key, commonly used to authenticate connections to an EC2 instance.
+
+### Q9. Why should we protect the .pem file?
+
+Because it contains the private key used for authentication. It should never be publicly exposed or uploaded to GitHub.
+
+### Q10. What does chmod 600 do?
+
+It gives the owner read and write permissions while removing permissions for the group and other users.
+
+### Q11. What is SSH?
+
+SSH stands for Secure Shell. It is a protocol used to securely connect to remote machines.
+
+### Q12. What is the difference between a public IP and a private IP?
+
+A public IP is used for external network communication, while a private IP is used for communication within private networks.
+
+### Q13. What is sudo?
+
+`sudo` allows an authorized user to execute commands with elevated privileges.
+
+### Q14. How do you check whether Jenkins is running on Ubuntu?
+
+I use:
 
 ```bash
-ssh -i AWS-login.pem ubuntu@PUBLIC_IP
-```
-
-If the key permissions are too open:
-
-```bash
-chmod 600 AWS-login.pem
-```
-
----
-
-# 64. 🚀 Application Deployment — Quick Revision
-
-```text
-EC2
- ↓
-Ubuntu
- ↓
-apt update
- ↓
-Java
- ↓
-Jenkins
- ↓
 systemctl status jenkins
- ↓
-Browser Access
 ```
 
----
+### Q15. What happens when I stop an EC2 instance?
 
-# 65. 🎤 Day 3 Interview Questions
-
-## 1. What is EC2?
-
-> **EC2 stands for Elastic Compute Cloud. It is an AWS service that provides virtual servers in the cloud.**
+The compute usage stops, but other associated resources, such as EBS volumes, may continue generating charges.
 
 ---
 
-## 2. Why do we use EC2?
+## 32. Important Things I Should Remember
 
-> **EC2 allows us to provision virtual servers without purchasing and managing the underlying physical server infrastructure ourselves. It provides flexibility and a pay-as-you-go model.**
+While practising EC2, I should follow these habits:
 
----
-
-## 3. What are the main EC2 instance categories?
-
-> **General Purpose, Compute Optimized, Memory Optimized, Storage Optimized, and Accelerated Computing.**
-
----
-
-## 4. What is a Region?
-
-> **An AWS Region is a geographical area containing multiple AWS Availability Zones.**
-
----
-
-## 5. What is an Availability Zone?
-
-> **An Availability Zone is an isolated location within an AWS Region, designed to provide independent infrastructure and improve application availability and resilience.**
+1. Always protect my private key.
+2. Never upload `.pem` files to GitHub.
+3. Choose the appropriate EC2 instance type.
+4. Select a suitable AWS Region.
+5. Understand the difference between Regions and Availability Zones.
+6. Monitor AWS usage and billing.
+7. Stop or delete resources when I no longer need them.
+8. Use `sudo` carefully.
+9. Check service status when troubleshooting Linux applications.
+10. Configure only the network access required by my application.
 
 ---
 
-## 6. Why deploy across multiple Availability Zones?
+## 33. My Final Understanding of EC2
 
-> **To improve availability and resilience so that an application can continue operating if one Availability Zone experiences a failure.**
+I want to understand EC2 as a complete process rather than memorizing random definitions.
 
----
+EC2 allows me to create virtual servers in AWS without purchasing physical hardware.
 
-## 7. What is latency?
+I first select an AWS Region, choose an operating system and instance type, configure storage and networking, and create a key pair.
 
-> **Latency is the time taken for data or a request to travel between the client and the application/server and for the response to return.**
+After launching the instance, I get its IP addresses.
 
----
+Then I connect to the Ubuntu server using SSH and my private key.
 
-## 8. Why does Region selection matter?
+Once connected, I can manage the operating system, install dependencies, and deploy applications.
 
-> **Region selection can affect latency, data residency/compliance requirements, availability architecture, and cost.**
+In today's practical, I used an EC2 instance to install Java and Jenkins.
 
----
-
-## 9. What is a key pair?
-
-> **An EC2 key pair consists of a public key and a private key and is commonly used to securely authenticate to an EC2 instance.**
-
----
-
-## 10. Why should we protect the `.pem` file?
-
-> **Because it contains the private key used for authentication. It should never be publicly exposed or committed to a repository.**
-
----
-
-## 11. What does `chmod 600` do?
-
-> **It gives the file owner read and write permissions while removing permissions for the group and other users.**
-
----
-
-## 12. What is a public IP?
-
-> **A public IP can be used for communication between the EC2 instance and external networks, provided the relevant networking and security configuration allows the traffic.**
-
----
-
-## 13. What is a private IP?
-
-> **A private IP is used for communication within the private AWS networking environment.**
-
----
-
-# 📝 DAY 3 — 5-MINUTE REVISION
-
-If I have only a few minutes before an interview, I remember this:
-
-### EC2
+### My Final Mental Model
 
 ```text
-EC2
- ↓
-Elastic Compute Cloud
- ↓
-Virtual Server in AWS
+                   AWS
+                    |
+                    v
+                   EC2
+                    |
+                    v
+              Virtual Server
+                    |
+          ---------------------
+          |                   |
+          v                   v
+       Region           Instance Type
+          |                   |
+          v                   v
+    Availability Zone      CPU + RAM
+          |
+          v
+     EC2 Instance
+          |
+          v
+       Key Pair
+          |
+          v
+      Public IP
+          |
+          v
+         SSH
+          |
+          v
+       Ubuntu
+          |
+          v
+      Linux Commands
+          |
+          v
+         Java
+          |
+          v
+        Jenkins
+          |
+          v
+    Browser Access
 ```
 
-### Why EC2?
+## Final Takeaway
 
-```text
-Reduced infrastructure burden
-          +
-Flexible provisioning
-          +
-Pay-as-you-go
-          +
-Scalability
-```
+The biggest thing I learned today is how to create a virtual server in AWS and use it to deploy an application.
 
-### Instance Types
+I now understand EC2, its instance categories, Regions, Availability Zones, key pairs, IP addresses, SSH connections, and the basic process of installing Jenkins on an Ubuntu server.
 
-```text
-General Purpose
-Compute Optimized
-Memory Optimized
-Storage Optimized
-Accelerated Computing
-```
+**My main takeaway: EC2 = A virtual computer in AWS that I can configure, connect to, and use to run my applications.**
 
-### Geography
-
-```text
-AWS
- ↓
-Region
- ↓
-Availability Zones
- ↓
-Infrastructure
-```
-
-### Connection
-
-```text
-EC2 Running
- ↓
-Public IP
- ↓
-Private Key
- ↓
-SSH
- ↓
-Ubuntu
- ↓
-Server
-```
-
-### Practical
-
-```text
-EC2
- ↓
-Ubuntu
- ↓
-apt update
- ↓
-Java
- ↓
-Jenkins
- ↓
-systemctl status jenkins
- ↓
-Browser Access
-```
-
----
-
-# 🔥 THE STORY I SHOULD REMEMBER
-
-I don't want to memorize EC2 as random definitions.
-
-I want to understand the complete story:
-
-> **EC2 is AWS's virtual-server service. Instead of buying a physical server and managing the underlying infrastructure myself, I can request a virtual server from AWS. I choose the required Region, operating system, instance type, storage, networking configuration and authentication key. Once the instance is running, I can connect to it using SSH and my private key. After connecting, I manage the operating system, install required dependencies and deploy applications. In this practical, I used Ubuntu, installed Java, installed Jenkins, checked the Jenkins service and then looked at how Jenkins can be accessed from outside through the EC2 networking and security configuration.**
-
----
-
-# 🏆 DAY 3 FINAL MEMORY MAP
-
-```text
-                         EC2
-                          |
-             Elastic Compute Cloud
-                          |
-                    Virtual Server
-                          |
-          ┌───────────────┼───────────────┐
-          ↓               ↓               ↓
-        CPU              RAM           Storage
-                          |
-                     AWS Region
-                          |
-                Availability Zones
-                          |
-                      EC2 Instance
-                          |
-                ┌─────────┴─────────┐
-                ↓                   ↓
-           Public IP            Private IP
-                |
-               SSH
-                |
-          Private Key
-                |
-             Ubuntu
-                |
-           sudo / root
-                |
-           apt update
-                |
-              Java
-                |
-             Jenkins
-                |
-       systemctl status jenkins
-                |
-        External Browser Access
-```
-
-## 💡 My main takeaway
-
-> **EC2 = a virtual server in AWS.**
-
-I need to understand:
-
-```text
-What is EC2?
-      ↓
-Why EC2?
-      ↓
-Instance types
-      ↓
-Region
-      ↓
-Availability Zone
-      ↓
-Launch EC2
-      ↓
-Key Pair
-      ↓
-Public / Private IP
-      ↓
-SSH
-      ↓
-Ubuntu
-      ↓
-sudo
-      ↓
-apt update
-      ↓
-Java
-      ↓
-Jenkins
-      ↓
-Service status
-      ↓
-External access
-```
-
-**That is my Day 3 EC2 foundation.**
+*Documented as part of my AWS and DevOps learning journey.*
