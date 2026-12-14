@@ -1,4 +1,6 @@
-# 🚀 LINUX PRACTICAL — SSH FROM UBUNTU CONTAINER & JENKINS INSTALLATION
+
+
+# LINUX PRACTICAL — SSH FROM UBUNTU CONTAINER & JENKINS INSTALLATION
 
 Today I’m connecting to my AWS EC2 instance through an Ubuntu Docker container and then installing Jenkins on the EC2 server.
 
@@ -20,7 +22,7 @@ Jenkins Installation
 
 ---
 
-# 🔐 PART 1 — SSH CLIENT INSIDE MY UBUNTU CONTAINER
+# PART 1 — SSH CLIENT INSIDE MY UBUNTU CONTAINER
 
 I want to use SSH from my Ubuntu Docker container to connect to my AWS EC2 instance.
 
@@ -33,7 +35,7 @@ My PEM key is currently on Windows, so I first need to:
 
 ---
 
-# 🧠 1. Check SSH Inside the Container
+# 1. Check SSH Inside the Container
 
 Inside my Ubuntu container, I run:
 
@@ -76,7 +78,7 @@ OpenSSH_9.x ...
 
 ---
 
-# 🪟 2. My PEM Key is on Windows
+# 2. My PEM Key is on Windows
 
 My `demo21.pem` file is on Windows, for example:
 
@@ -106,7 +108,7 @@ C:\Users\Yuvraj>
 
 ---
 
-# 🔎 3. Find My Docker Container
+# 3. Find My Docker Container
 
 From Windows CMD, I run:
 
@@ -131,7 +133,7 @@ My actual container ID may be different, so I should use the ID shown on my mach
 
 ---
 
-# 📥 4. Copy the PEM File Into the Container
+# 4. Copy the PEM File Into the Container
 
 From Windows CMD, I run:
 
@@ -153,7 +155,7 @@ So now the PEM key is inside the container.
 
 ---
 
-# ▶️ 5. Start the Container Again
+# 5. Start the Container Again
 
 I run:
 
@@ -171,7 +173,7 @@ root@5310cfb59118:/#
 
 ---
 
-# 🔍 6. Check the PEM File
+# 6. Check the PEM File
 
 Inside the container:
 
@@ -191,7 +193,7 @@ This is important because the private key should not be broadly accessible.
 
 ---
 
-# 🚀 7. SSH Into My EC2 Instance
+# 7. SSH Into My EC2 Instance
 
 Now I can use:
 
@@ -226,7 +228,7 @@ Welcome to Ubuntu...
 ubuntu@ip-172-31-xx-xx:~$
 ```
 
-🎉 Now my path is:
+Now my path is:
 
 ```text
 Windows CMD
@@ -240,7 +242,7 @@ AWS EC2
 
 ---
 
-# 🧠 PART 2 — SSH INTO EC2 AS `ubuntu`
+# PART 2 — SSH INTO EC2 AS `ubuntu`
 
 The normal Ubuntu EC2 login user is commonly:
 
@@ -282,7 +284,7 @@ ubuntu
 
 ---
 
-# 👑 PART 3 — BECOMING ROOT ON EC2
+# PART 3 — BECOMING ROOT ON EC2
 
 Once I'm logged in as `ubuntu`, I can check:
 
@@ -329,14 +331,14 @@ So my flow is:
 ```text
 ubuntu@server:~$
         ↓
-    sudo -i
+     sudo -i
         ↓
 root@server:~#
 ```
 
 ---
 
-# 🧠 4. ROOT vs UBUNTU
+# 4. ROOT vs UBUNTU
 
 I should remember:
 
@@ -378,7 +380,7 @@ is normally used.
 
 ---
 
-# 🔥 PART 4 — JENKINS INSTALLATION AS ROOT
+# PART 4 — JENKINS INSTALLATION AS ROOT
 
 Once I'm on the EC2 server and become root:
 
@@ -396,7 +398,7 @@ Now I can install Jenkins.
 
 ---
 
-# 🧰 STEP 1 — Update Packages
+# STEP 1 — Update Packages
 
 As root:
 
@@ -412,7 +414,7 @@ sudo apt update
 
 ---
 
-# ☕ STEP 2 — Install Java 21
+# STEP 2 — Install Java 21
 
 First I install the required packages:
 
@@ -430,7 +432,7 @@ I should see Java 21 or later according to the Jenkins installation requirement 
 
 ---
 
-# 🔑 STEP 3 — Create the Keyrings Directory
+# STEP 3 — Create the Keyrings Directory
 
 I run:
 
@@ -442,7 +444,7 @@ This creates the directory if it doesn't already exist.
 
 ---
 
-# 🔐 STEP 4 — Download the Jenkins Signing Key
+# STEP 4 — Download the Jenkins Signing Key
 
 I run:
 
@@ -459,7 +461,7 @@ This places the Jenkins signing key at:
 
 ---
 
-# 🌐 STEP 5 — Add the Jenkins Repository
+# STEP 5 — Add the Jenkins Repository
 
 I run:
 
@@ -473,7 +475,7 @@ Now my system knows where to obtain the Jenkins package.
 
 ---
 
-# 🔄 STEP 6 — Update Package Information Again
+# STEP 6 — Update Package Information Again
 
 After adding a new repository, I run:
 
@@ -485,7 +487,7 @@ This refreshes the package information and includes the newly configured Jenkins
 
 ---
 
-# 📥 STEP 7 — Install Jenkins
+# STEP 7 — Install Jenkins
 
 Now I run:
 
@@ -493,7 +495,7 @@ Now I run:
 apt install jenkins -y
 ```
 
-⚠️ I need to make sure the command is exactly:
+I need to make sure the command is exactly:
 
 ```bash
 apt install jenkins -y
@@ -503,7 +505,7 @@ and **not** something accidentally joined with another piece of text.
 
 ---
 
-# 🔍 STEP 8 — Check Jenkins Version
+# STEP 8 — Check Jenkins Version
 
 After installation:
 
@@ -523,7 +525,7 @@ After installation, I should get the version.
 
 ---
 
-# ▶️ STEP 9 — Enable Jenkins
+# STEP 9 — Enable Jenkins
 
 I run:
 
@@ -535,7 +537,7 @@ This configures Jenkins to start automatically during boot.
 
 ---
 
-# 🚀 STEP 10 — Start Jenkins
+# STEP 10 — Start Jenkins
 
 I run:
 
@@ -559,7 +561,7 @@ Start automatically at BOOT
 
 ---
 
-# 🔎 STEP 11 — Check Jenkins Status
+# STEP 11 — Check Jenkins Status
 
 I run:
 
@@ -577,7 +579,7 @@ That means the Jenkins service is running.
 
 ---
 
-# 🌐 STEP 12 — Jenkins Port
+# STEP 12 — Jenkins Port
 
 Jenkins normally listens on:
 
@@ -601,7 +603,7 @@ For the web UI to be reachable externally, the EC2 networking/security configura
 
 ---
 
-# 🧑‍💻 PART 5 — INSTALLING JENKINS WHEN I'M LOGGED IN AS `ubuntu`
+# PART 5 — INSTALLING JENKINS WHEN I'M LOGGED IN AS `ubuntu`
 
 I don't have to SSH directly as root.
 
@@ -645,7 +647,7 @@ Then I can run the Jenkins installation commands.
 
 ---
 
-# 🧠 IMPORTANT — WHY I DON'T NEED `sudo` AFTER `sudo -i`
+# IMPORTANT — WHY I DON'T NEED `sudo` AFTER `sudo -i`
 
 If I see:
 
@@ -695,68 +697,68 @@ Use sudo for administrative commands
 
 ---
 
-# 🔥 PART 6 — COMPLETE SSH + JENKINS FLOW
+# PART 6 — COMPLETE SSH + JENKINS FLOW
 
 I can remember the complete process like this:
 
 ```text
-                    WINDOWS
+                     WINDOWS
                        │
                        ↓
-                Docker Desktop
+                 Docker Desktop
                        │
                        ↓
-              Ubuntu Container
+               Ubuntu Container
                        │
                        ↓
-               Check SSH client
+                Check SSH client
                        │
                        ↓
-              Copy demo21.pem
+               Copy demo21.pem
                        │
                        ↓
-               chmod 400 PEM
+                chmod 400 PEM
                        │
                        ↓
-             SSH to EC2 as ubuntu
+              SSH to EC2 as ubuntu
                        │
                        ↓
-                ubuntu@server
+                 ubuntu@server
                        │
                        ↓
-                  sudo -i
+                   sudo -i
                        │
                        ↓
-                 root@server
+                  root@server
                        │
                        ↓
-                  Java 21
+                   Java 21
                        │
                        ↓
-              Jenkins Repository
+               Jenkins Repository
                        │
                        ↓
-               apt update
+                apt update
                        │
                        ↓
-           apt install jenkins -y
+            apt install jenkins -y
                        │
                        ↓
-             systemctl enable
+              systemctl enable
                        │
                        ↓
-             systemctl start
+              systemctl start
                        │
                        ↓
-             systemctl status
+              systemctl status
                        │
                        ↓
-             Jenkins Running 🚀
+              Jenkins Running
 ```
 
 ---
 
-# 🧠 PART 7 — JENKINS ROOT CHEAT SHEET
+# PART 7 — JENKINS ROOT CHEAT SHEET
 
 When I'm already root:
 
@@ -791,7 +793,7 @@ systemctl status jenkins
 
 ---
 
-# 🔐 PART 8 — SSH CHEAT SHEET
+# PART 8 — SSH CHEAT SHEET
 
 ## From Windows → Docker Container
 
@@ -850,7 +852,7 @@ ssh -i /root/demo21.pem ubuntu@EC2_PUBLIC_IP
 
 ---
 
-# 👤 PART 9 — UBUNTU → ROOT CHEAT SHEET
+# PART 9 — UBUNTU → ROOT CHEAT SHEET
 
 After SSH:
 
@@ -886,7 +888,7 @@ Then I can perform administrative tasks without `sudo`.
 
 ---
 
-# 🚨 PART 10 — IMPORTANT TROUBLESHOOTING
+# PART 10 — IMPORTANT TROUBLESHOOTING
 
 If SSH doesn't work, I should not randomly retry.
 
@@ -926,7 +928,7 @@ TCP 22
 
 ---
 
-# 🚨 PART 11 — IF JENKINS INSTALLATION FAILS
+# PART 11 — IF JENKINS INSTALLATION FAILS
 
 I should look at the exact error.
 
@@ -968,11 +970,11 @@ This connects directly to what I learned on **OS Day 10 — Services & systemd**
 
 ---
 
-# 🎯 PART 12 — DAY 10 CONNECTION
+# PART 12 — DAY 10 CONNECTION
 
 I learned:
 
-```text
+```bash
 systemctl status <service>
 ```
 
@@ -1000,7 +1002,7 @@ I'm actually applying my OS knowledge to a real DevOps application.
 
 ---
 
-# 🏆 FINAL MEMORY
+# FINAL MEMORY
 
 The most important things I should remember are:
 
@@ -1054,7 +1056,7 @@ No sudo needed
 
 ---
 
-# 🎯 QUICK COMMAND MEMORY
+# QUICK COMMAND MEMORY
 
 ### SSH
 
@@ -1112,13 +1114,13 @@ journalctl -u jenkins
 
 ---
 
-# ✅ PRACTICAL COMPLETE
+# PRACTICAL COMPLETE
 
 I should now understand this complete real-world workflow:
 
 > **I use Windows to manage my Docker container, use the Ubuntu container as my SSH client, use my PEM key to connect to EC2 as the `ubuntu` user, use `sudo -i` to become root, and then install and manage Jenkins using `apt` and `systemctl`.**
 
-🔥 This practical connects:
+This practical connects:
 
 ```text
 Linux
@@ -1141,3 +1143,4 @@ AWS EC2
 ```
 
 That is exactly how the concepts I have been learning start connecting together in a real DevOps environment.
+
