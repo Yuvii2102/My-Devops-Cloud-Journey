@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In Day 26 of the AWS Zero to Hero series, I learned about **AWS Load Balancers** and the three main types:
+In Day 18 of the AWS Zero to Hero series, I learned about **AWS Load Balancers** and the three main types:
 
 1. Application Load Balancer (ALB)
 2. Network Load Balancer (NLB)
