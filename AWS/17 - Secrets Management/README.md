@@ -2,7 +2,7 @@
 
 ## Introduction
 
-In Day 23 of the AWS Zero to Hero series, I learned about **Secrets Management** and how to securely store and manage sensitive information.
+In Day 17 of the AWS Zero to Hero series, I learned about **Secrets Management** and how to securely store and manage sensitive information.
 
 As a DevOps Engineer, I work with different tools and services that require sensitive information, such as:
 
