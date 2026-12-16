@@ -1,4 +1,4 @@
-# Run Python Code Using Command Prompt (CMD) python3
+# Run Python Code Using Command Prompt (CMD)
 
 This guide explains how to install Python on Windows and run a Python program using Command Prompt without using VS Code.
 
